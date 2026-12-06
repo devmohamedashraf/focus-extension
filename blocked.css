@@ -1,0 +1,12 @@
+body { min-height: 100svh; display: grid; place-items: center; padding: 24px; }
+.wrap { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 24px; }
+h1 { font-size: 32px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.15; }
+.goal { font-size: 18px; font-weight: 500; overflow-wrap: anywhere; }
+.stats { grid-template-columns: 1fr 1fr; }
+.stats.one { grid-template-columns: 1fr; }
+.stats dd { font-size: 16px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.reminder { display: flex; align-items: center; gap: 20px; }
+.reminder-copy { flex: 1; min-width: 0; }
+.quote { margin-top: 12px; font-size: 14px; line-height: 1.6; text-wrap: pretty; }

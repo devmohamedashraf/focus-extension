@@ -1,0 +1,213 @@
+:root {
+  --radius-control: 12px; --radius-panel: 16px;
+  --app: #f4f5f7; --surface: #ffffff; --ink: #14161a; --subtle: #6a6f7a;
+  --hover: rgba(20, 22, 26, 0.06); --accent: var(--accent-l); --ok: #1a7f43;
+  --accent-l: #2f4bd0; --accent-d: #7d92ff;
+  --shadow: 0 1px 2px rgba(20, 22, 26, 0.06), 0 0 0 1px rgba(20, 22, 26, 0.05);
+  --mbg-l: 0.93; --mbg-c: 0.045; --mfg-l: 0.42; --mfg-c: 0.11;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --app: #0e0f11; --surface: #17181b; --ink: #ececee; --subtle: #9a9ca3;
+  --hover: rgba(255, 255, 255, 0.07); --accent: var(--accent-d); --ok: #4ade80;
+  --shadow: 0 0 0 1px rgba(255, 255, 255, 0.07);
+  --mbg-l: 0.3; --mbg-c: 0.05; --mfg-l: 0.86; --mfg-c: 0.08;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --app: #0e0f11; --surface: #17181b; --ink: #ececee; --subtle: #9a9ca3;
+    --hover: rgba(255, 255, 255, 0.07); --accent: var(--accent-d); --ok: #4ade80;
+    --shadow: 0 0 0 1px rgba(255, 255, 255, 0.07);
+    --mbg-l: 0.3; --mbg-c: 0.05; --mfg-l: 0.86; --mfg-c: 0.08;
+    color-scheme: dark;
+  }
+}
+/* Accent colours, chosen in Settings. Each has a light-mode and a dark-mode shade;
+   keep in sync with ACCENTS in lib.js. */
+:root[data-accent="violet"] { --accent-l: #6d3fd6; --accent-d: #a98bff; }
+:root[data-accent="pink"] { --accent-l: #c2307a; --accent-d: #ff86bf; }
+:root[data-accent="red"] { --accent-l: #c8372d; --accent-d: #ff8278; }
+:root[data-accent="orange"] { --accent-l: #b45309; --accent-d: #ffa04d; }
+:root[data-accent="green"] { --accent-l: #1d7f45; --accent-d: #4fd38a; }
+:root[data-accent="teal"] { --accent-l: #0b7a85; --accent-d: #3fd0dc; }
+* { box-sizing: border-box; margin: 0; }
+/* Component display rules (buttons, flex rows) must not override the hidden attribute. */
+[hidden] { display: none !important; }
+
+/* Thin, rounded scrollbar that fades in on hover. Uses the ::-webkit-scrollbar
+   pseudo-elements on purpose: setting scrollbar-width or scrollbar-color would
+   make Chrome ignore them and draw its plain bar instead. */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb {
+  border: 4px solid transparent; border-radius: 99px; background-clip: padding-box;
+  background-color: color-mix(in srgb, var(--ink) 18%, transparent);
+}
+::-webkit-scrollbar-thumb:hover { background-color: color-mix(in srgb, var(--ink) 32%, transparent); border-width: 3px; }
+::-webkit-scrollbar-thumb:active { background-color: color-mix(in srgb, var(--ink) 45%, transparent); }
+::-webkit-scrollbar-button { display: none; }
+body {
+  background: var(--app); color: var(--ink);
+  font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 600; letter-spacing: -0.01em; }
+.mark {
+  display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px;
+  background: var(--accent); color: var(--app); font-size: 13px; font-weight: 700;
+}
+/* The logo mark: icons/mark.png is the owl alone, the tile behind it is the accent. */
+img.mark { display: block; }
+.sub { color: var(--subtle); }
+.num { font-variant-numeric: tabular-nums; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.title { display: block; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; overflow-wrap: anywhere; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 14px;
+  border: 0; border-radius: var(--radius-control); font: inherit; font-weight: 500; cursor: pointer;
+  color: var(--ink); background: none; white-space: nowrap;
+}
+.btn:disabled { opacity: 0.5; pointer-events: none; }
+.btn:focus-visible, .input:focus-visible, .tab:focus-visible, .row:focus-visible, .switch:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+.btn-primary { background: var(--ink); color: var(--surface); }
+.btn-primary:hover { opacity: 0.85; }
+.btn-soft { background: var(--surface); box-shadow: var(--shadow); }
+.btn-soft:hover { background: var(--app); }
+.btn-ghost { color: var(--subtle); padding: 0 10px; }
+.btn-ghost:hover { background: var(--hover); color: var(--ink); }
+
+.input {
+  height: 40px; width: 100%; border: 0; border-radius: var(--radius-control); padding: 0 12px; font: inherit;
+  background: var(--surface); color: var(--ink); box-shadow: var(--shadow);
+}
+.input::placeholder { color: var(--subtle); }
+
+.icon-btn {
+  width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 10px;
+  background: none; color: var(--subtle); cursor: pointer;
+}
+.icon-btn:hover { background: var(--hover); color: var(--ink); }
+.icon-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.icon-btn svg {
+  width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+
+.tab {
+  display: flex; align-items: center; height: 36px; padding: 0 10px; border: 0; border-radius: var(--radius-control);
+  background: none; color: var(--subtle); font: inherit; font-weight: 500; cursor: pointer; white-space: nowrap;
+}
+.tab:hover { background: var(--hover); color: var(--ink); }
+.tab[aria-current="page"], .tab[aria-checked="true"], .tab[aria-pressed="true"] {
+  background: var(--surface); color: var(--ink); box-shadow: var(--shadow);
+}
+
+.row {
+  display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--radius-control);
+  border: 0; background: none; font: inherit; color: inherit; text-align: left; width: 100%;
+}
+button.row, a.row { cursor: pointer; }
+.row:hover { background: var(--hover); }
+.cm {
+  display: grid; place-items: center; flex-shrink: 0; border-radius: 25%; font-weight: 600; line-height: 1;
+  background: oklch(var(--mbg-l) var(--mbg-c) var(--h));
+  color: oklch(var(--mfg-l) var(--mfg-c) var(--h));
+}
+/* Site logos (fillTile in lib.js): a plain tile, and the right logo for the theme. */
+.logo { background: var(--surface); box-shadow: var(--shadow); }
+.logo img { display: block; width: 60%; height: 60%; object-fit: contain; }
+.logo .logo-d { display: none; }
+:root[data-theme="dark"] .logo .logo-l { display: none; }
+:root[data-theme="dark"] .logo .logo-d { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logo .logo-l { display: none; }
+  :root:not([data-theme="light"]) .logo .logo-d { display: block; }
+}
+.time { font-size: 44px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+.bar { height: 6px; border-radius: 99px; background: var(--hover); overflow: hidden; }
+.bar span { display: block; height: 100%; width: 0; background: var(--accent); transition: width 1s linear; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.stats dd { font-weight: 500; }
+@media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
+
+/* Select: classic fallback, then customizable (base-select) enhancement */
+.select {
+  --select-row-height: 32px; --select-menu-padding: 4px;
+  appearance: none; height: 36px; min-width: 120px; padding: 0 32px 0 12px; border: 0; border-radius: var(--radius-control);
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center / 14px;
+  color: var(--ink); box-shadow: var(--shadow); font: inherit; font-weight: 500; cursor: pointer;
+}
+.select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@supports (appearance: base-select) {
+  .select, .select::picker(select) { appearance: base-select; }
+  .select {
+    display: inline-flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 0 10px 0 12px; background: var(--surface);
+  }
+  .select:hover { background: color-mix(in srgb, var(--surface) 92%, var(--ink)); }
+  .select selectedcontent { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .select::picker-icon {
+    content: ""; width: 16px; height: 16px; flex-shrink: 0; background: var(--subtle);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: rotate 0.15s;
+  }
+  .select:open::picker-icon { rotate: 180deg; }
+
+  .select::picker(select) {
+    border: 0; border-radius: var(--radius-panel); padding: var(--select-menu-padding); margin-block: 6px;
+    background: var(--surface); color: var(--ink);
+    min-width: anchor-size(width); max-height: min(320px, 60vh);
+    overflow-y: auto; scrollbar-width: none; font: inherit;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14), var(--shadow);
+    opacity: 0; transform: translateY(-4px);
+    transition: opacity 0.12s, transform 0.12s, display 0.12s allow-discrete, overlay 0.12s allow-discrete;
+  }
+  .select[data-align-item="true"]::picker(select) {
+    position: fixed; position-anchor: none; position-area: none; position-try-fallbacks: none;
+    inset: auto; top: var(--select-picker-top); left: var(--select-picker-left);
+    min-width: var(--select-picker-width);
+    margin: 0; transform: none;
+  }
+  .select:open::picker(select) { opacity: 1; transform: none; }
+  @starting-style {
+    .select:open::picker(select) { opacity: 0; transform: translateY(-4px); }
+    .select[data-align-item="true"]:open::picker(select) { transform: none; }
+  }
+
+  .select option {
+    position: relative; display: flex; align-items: center; gap: 8px;
+    height: var(--select-row-height); min-height: var(--select-row-height); padding: 6px 32px 6px 8px; border-radius: var(--radius-control);
+    white-space: nowrap; user-select: none; scroll-margin-block: 6px;
+    font: inherit; font-size: 14px; font-weight: 400; line-height: 20px; color: inherit; background: none; cursor: default;
+  }
+  /* Selection is shown by the checkmark, not a persistent focus background. */
+  .select option:checked, .select option:focus { background: transparent; color: var(--ink); outline: none; }
+  .select option:hover { background: var(--hover); }
+  .select:not(:has(option:hover)) option:focus-visible:not(:checked) { background: var(--hover); }
+  .select option:disabled { opacity: 0.5; pointer-events: none; }
+  .select option::checkmark {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    content: ""; width: 16px; height: 16px; background: currentColor; pointer-events: none;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+}
+@media (prefers-reduced-motion: reduce) { .select::picker(select), .select::picker-icon { transition: none; } }
+
+/* Switch (popup and dashboard) */
+.switch {
+  width: 40px; height: 24px; border: 0; border-radius: 99px; position: relative; cursor: pointer; flex-shrink: 0;
+  background: color-mix(in srgb, var(--ink) 18%, transparent);
+}
+.switch::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--surface); box-shadow: var(--shadow); transition: transform 0.15s;
+}
+.switch[aria-checked="true"] { background: var(--accent); }
+.switch[aria-checked="true"]::after { transform: translateX(16px); }
+.switch:disabled { opacity: 0.5; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .switch::after { transition: none; } }

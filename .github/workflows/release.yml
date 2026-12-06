@@ -1,0 +1,37 @@
+name: Release
+
+# Push a tag like v1.0.0 and this zips the extension and publishes a GitHub
+# release with focus-<version>.zip attached. The tag must match the version
+# in manifest.json.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the tag matches the manifest
+        run: |
+          version=$(node -p "require('./manifest.json').version")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match manifest version $version" >&2
+            exit 1
+          fi
+      - run: npm test
+      - run: bash scripts/package.sh
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "focus-${GITHUB_REF_NAME#v}.zip" \
+            --title "Focus ${GITHUB_REF_NAME#v}" \
+            --generate-notes \
+            --notes "Unzip it, open chrome://extensions, turn on Developer mode and choose Load unpacked."

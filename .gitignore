@@ -1,0 +1,6 @@
+dist
+node_modules
+
+# Local demo and screenshot scripts, kept out of the repo
+demos/
+focus-*.zip

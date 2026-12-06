@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Blocked · Focus</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="blocked.css">
+</head>
+<body>
+  <main class="wrap">
+    <div class="brand"><img class="mark" src="icons/mark.png" alt=""><span>Focus</span></div>
+    <header class="reminder">
+      <div class="reminder-copy">
+        <h1 id="headline">This can wait.</h1>
+        <p id="quote" class="quote sub"></p>
+      </div>
+    </header>
+    <div id="goalBlock">
+      <p class="sub">You said you'd work on</p>
+      <p id="goal" class="goal">your task</p>
+    </div>
+    <dl id="stats" class="stats">
+      <div id="timeStat"><dt class="sub">Time left</dt><dd id="left" class="num">--:--</dd></div>
+      <div id="heldStat"><dt class="sub">Blocks held today</dt><dd id="held" class="num">0</dd></div>
+    </dl>
+    <div class="actions">
+      <button id="back" class="btn btn-primary" type="button">Back to work</button>
+      <button id="snooze" class="btn btn-soft" type="button" disabled>Unblock</button>
+    </div>
+    <p id="note" class="sub" hidden></p>
+  </main>
+  <script src="lib.js"></script>
+  <script src="blocked.js"></script>
+</body>
+</html>
